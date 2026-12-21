@@ -6,17 +6,21 @@ SDK для програм і ігор під **NyxOS** — власну опер
 *SDK for writing programs and games for NyxOS, a from-scratch operating system (NyxCore kernel, x86 32-bit).
 The kernel is closed source; this SDK is public.*
 
+Частина [Nyxilum](https://github.com/Faneraiy14/portfolio/blob/main/NYXILUM.uk.md) — мого особистого бренду програм.
+*Part of [Nyxilum](https://github.com/Faneraiy14/portfolio/blob/main/NYXILUM.md), my personal software brand.*
+
 ## Що всередині
 
 | Тека | Що це |
 |---|---|
-| `include/libnyx.h` | системні виклики ядра: файли, процеси (fork/exec/wait), труби, сигнали, час, екран, клавіатура, миша, вікна (зокрема зміна розміру — «на весь екран»), буфер обміну, стеження за системними викликами (nyx_trace), сповіщення (nyx_notify) |
+| `include/libnyx.h` | системні виклики ядра: файли, процеси (fork/exec/wait), труби, сигнали, час, екран, клавіатура, миша, вікна (зокрема зміна розміру — «на весь екран»), буфер обміну, стеження за системними викликами (nyx_trace), сповіщення (nyx_notify), звук (nyx_audio) |
 | `include/nyxc.h` | міні-libc: `printf`, `malloc`/`free`, рядки |
 | `include/libnyxgame.h` | ігри й графіка: кадр на весь екран із цілим збільшенням, фігури, текст (згладжений шрифт системи або піксельний 8x16), картинки `.nyxi`, ввід |
 | `lib/` | `start.s` (вхід у `main(argc, argv)`) і `user.ld` (програма — плоский бінарник з адреси 0x40000000) |
 | `tools/nyx-build.sh` | збірка + **перевірка ABI**: програма, якій бракує системного виклику ядра, не збереться |
 | `tools/make-image.py` | PNG → `.nyxi` (картинки для програм) |
 | `tools/make-nyxlib.py` | зібрати бібліотеку чи інструмент `.nyxlib` (у NyxOS: `sudo lib install файл.nyxlib`) |
+| `tools/make-nyxapp.py` | зібрати, підписати й перевірити додаток `.nyxapp` (у NyxOS: «Файли» → Enter на `.nyxapp` або `sudo app install файл.nyxapp`) |
 | `abi.txt` | таблиця системних викликів ядра цієї версії (`VERSION`) |
 | `template/main.c` | шаблон: квадрат рухається стрілками |
 | `examples/` | приклади: `hello` (файли), `ngtest` (графіка), `frametest` (кадр), `inputtest` (клавіатура й миша) |
